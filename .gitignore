@@ -12,8 +12,7 @@ backend/data/
 *.py[cod]
 .pytest_cache/
 *.db
-*.db-wal
-*.db-shm
+*.db-*
 
 # Flutter / Dart
 frontend/.dart_tool/
@@ -24,9 +23,13 @@ build/
 .packages
 coverage/
 
-# Logs & IDE
+# Logs, Temp & IDE
 *.log
 logs/
+*.tmp
+*.temp
+*.bak
+tmp/
 *.iml
 .idea/
 .vscode/
