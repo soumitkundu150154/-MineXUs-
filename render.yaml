@@ -1,0 +1,46 @@
+services:
+  - type: web
+    name: minexus-backend
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    # Single worker is mandatory because WebSocket presence/broadcast state is in-memory.
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT --workers 1 --proxy-headers --forwarded-allow-ips='*'
+    healthCheckPath: /api/health
+    disk:
+      name: minexus-sqlite-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: APP_NAME
+        value: MineXus API
+      - key: APP_ENV
+        value: production
+      - key: APP_VERSION
+        value: 0.1.0
+      - key: DEBUG
+        value: "false"
+      - key: SQLITE_DB_PATH
+        value: /var/data/minexus.db
+      - key: CORS_ORIGIN_REGEX
+        value: ""
+      - key: WS_REQUIRE_ORIGIN
+        value: "true"
+      - key: WS_AUTH_TIMEOUT_SECONDS
+        value: "10"
+      - key: WS_MAX_PAYLOAD_BYTES
+        value: "16384"
+      - key: WS_MAX_CONNECTIONS_PER_PARTICIPANT
+        value: "10"
+      - key: INITIAL_ROOM_NAME
+        value: MineXus Private Room
+      - key: PARTICIPANT_1_NAME
+        value: Participant 1
+      - key: PARTICIPANT_2_NAME
+        value: Participant 2
+      - key: CORS_ORIGINS
+        sync: false
+      - key: PARTICIPANT_1_TOKEN
+        sync: false
+      - key: PARTICIPANT_2_TOKEN
+        sync: false

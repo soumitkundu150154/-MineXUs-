@@ -1,0 +1,36 @@
+# Environment files (never commit secrets)
+.env
+.env.*
+!.env.example
+
+# Python / FastAPI
+backend/.venv/
+.venv/
+venv/
+backend/data/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+*.db
+*.db-wal
+*.db-shm
+
+# Flutter / Dart
+frontend/.dart_tool/
+frontend/build/
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+coverage/
+
+# Logs & IDE
+*.log
+logs/
+*.iml
+.idea/
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
